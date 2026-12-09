@@ -1,0 +1,113 @@
+# Brand & Marketing Single Source of Truth (SSOT)
+
+> Master verifiable facts, positioning, ICP, and voice repository (`brand/brand-ssot.md`).
+> Backward-compatible superset of `seo/kb/brand-ssot.md` from [lordekim/SEO](https://github.com/lordekim/SEO).
+> Every Brand, Marketing, Copywriting, CRO, and SEO agent must pull verifiable facts, customer language, and voice constraints strictly from this document.
+
+---
+
+## 1. Company & Founding Facts
+- **Official Brand Name:** {{BRAND_NAME}}
+- **Legal Entity:** {{LEGAL_ENTITY}}
+- **Tagline:** {{TAGLINE}}
+- **Founded:** {{FOUNDED_YEAR_AND_LOCATION}}
+- **Stage / Traction:** {{FUNDING_OR_REVENUE_MILESTONE}}
+- **Primary Website:** `{{PRIMARY_URL}}`
+- **Primary Category:** {{MARKET_CATEGORY}}
+
+---
+
+## 2. Product Architecture & Core Mechanics
+- **Platform / Product Name:** {{PRODUCT_NAME}}
+- **Core Mechanism (How It Actually Works):** {{CORE_TECHNICAL_OR_SERVICE_MECHANISM}}
+- **Key Performance Benchmark #1:** {{MEASURED_METRIC_1}}
+- **Key Performance Benchmark #2:** {{MEASURED_METRIC_2}}
+- **Supported Integrations / Platforms:** {{INTEGRATIONS_LIST}}
+- **Time-to-First-Value (Activation):** {{ACTIVATION_TIME_AND_ACTION}}
+
+---
+
+## 3. Verified Pricing & Unit Economics
+- **Value Metric (What Scales Price):** {{VALUE_METRIC}}
+- **Free / Entry Tier:** {{FREE_OR_TRIAL_DETAILS}}
+- **Core / Pro Tier:** {{PRO_TIER_PRICE_AND_LIMITS}}
+- **Scale / Enterprise Tier:** {{ENTERPRISE_TIER_PRICE_AND_SLAS}}
+- **Guarantee / Risk Reversal:** {{REFUND_OR_MIGRATION_POLICY}}
+
+---
+
+## 4. Compliance, Security & Social Proof Receipts
+- **Certifications / Audits:** {{SOC2_HIPAA_GDPR_DETAILS}}
+- **Quantified Customer Outcomes:**
+  - `[Receipt 01]` {{CUSTOMER_A}}: {{BEFORE_METRIC}} -> {{AFTER_METRIC}} in {{TIMEFRAME}}
+  - `[Receipt 02]` {{CUSTOMER_B}}: {{QUANTIFIED_RESULT}}
+- **Named Logos / Social Proof Count:** {{VERIFIED_USER_OR_TEAM_COUNT}}
+
+---
+
+## 5. Brand Positioning & Onlyness
+- **Status-Quo Alternative (What buyers do without us):** {{STATUS_QUO_ALTERNATIVE}}
+- **Unique Capability (What only we do):** {{UNIQUE_ATTRIBUTES}}
+- **Enabled Outcome (Quantified business value):** {{ENABLED_VALUE}}
+- **Marty Neumeier Onlyness Statement:**
+  > **{{BRAND_NAME}}** is the *only* **{{CATEGORY}}** that **{{RADICAL_DIFFERENTIATOR}}** for **{{BEST_FIT_BUYER}}** in **{{MARKET_OR_ERA}}** who **{{URGENT_NEED_OR_BELIEF}}**.
+- **Primary Brand Archetype:** {{PRIMARY_ARCHETYPE}} *(70%)* + {{SECONDARY_ARCHETYPE}} *(30%)*
+
+---
+
+## 6. Ideal Customer Profiles (ICP) & Jobs-to-be-Done
+### Primary ICP: {{PRIMARY_ICP_TITLE}}
+- **Company / Segment Profile:** {{COMPANY_SIZE_STACK_TRIGGER}}
+- **Buying Trigger ("Hair-on-Fire" Moment):** {{BUYING_TRIGGER}}
+- **Functional JTBD:** When {{SITUATION}}, I want to {{MOTIVATION}}, so I can {{EXPECTED_OUTCOME}}.
+- **Emotional / Career JTBD:** Avoid {{FEAR_OR_RISK}} and look decisive in front of {{STAKEHOLDER}}.
+- **Verbatim Customer Phrases (Use directly in copy):**
+  - *"{{VERBATIM_QUOTE_1}}"*
+  - *"{{VERBATIM_QUOTE_2}}"*
+- **Top 3 Buying Objections & Counter-Receipts:**
+  1. **Objection:** "{{OBJECTION_1}}" -> **Counter-Receipt:** {{PROOF_RESPONSE_1}}
+  2. **Objection:** "{{OBJECTION_2}}" -> **Counter-Receipt:** {{PROOF_RESPONSE_2}}
+  3. **Objection:** "{{OBJECTION_3}}" -> **Counter-Receipt:** {{PROOF_RESPONSE_3}}
+
+---
+
+## 7. Brand Voice & Anti-Slop Lexicon
+### Voice Dimensions (1–10 Scale)
+- **Casual <-> Formal:** `{{SCORE_FORMALITY}}/10` — {{FORMALITY_RULE}}
+- **Playful <-> Serious:** `{{SCORE_SERIOUSNESS}}/10` — {{SERIOUSNESS_RULE}}
+- **Accessible <-> Technical:** `{{SCORE_TECHNICALITY}}/10` — {{TECHNICALITY_RULE}}
+- **Reserved <-> Bold/Opinionated:** `{{SCORE_BOLDNESS}}/10` — {{BOLDNESS_RULE}}
+
+### Signature Vocabulary (We Say)
+- {{WE_SAY_TERM_1}}
+- {{WE_SAY_TERM_2}}
+- {{WE_SAY_TERM_3}}
+
+### Banned Terms & Phrases (Never Say)
+<!-- Parsed automatically by scripts/copy_voice_linter.py -->
+- {{BANNED_TERM_1}}
+- {{BANNED_TERM_2}}
+- seamless
+- unlock the power of
+- next-generation
+- supercharge
+
+---
+
+## 8. Core Messaging Hierarchy
+- **5-Second Hero Headline:** {{HERO_HEADLINE}}
+- **Hero Subheadline (Mechanism + Audience + Outcome):** {{HERO_SUBHEADLINE}}
+- **Primary CTA Label:** `{{PRIMARY_CTA}}` *(Microcopy underneath: "{{CTA_FRICTION_KILLER}}")*
+- **Pillar 1 — {{PILLAR_1_NAME}}:** {{PILLAR_1_CLAIM}} *(Proof: {{PILLAR_1_RECEIPT}})*
+- **Pillar 2 — {{PILLAR_2_NAME}}:** {{PILLAR_2_CLAIM}} *(Proof: {{PILLAR_2_RECEIPT}})*
+- **Pillar 3 — {{PILLAR_3_NAME}}:** {{PILLAR_3_CLAIM}} *(Proof: {{PILLAR_3_RECEIPT}})*
+- **25-Word Boilerplate:** {{BOILERPLATE_25W}}
+
+---
+
+## 9. Competitive Landscape
+| Competitor / Alternative | Their Core Strength | Their Fatal Weakness | Our Unfair Wedge |
+| :--- | :--- | :--- | :--- |
+| **Status Quo (DIY / Spreadsheets)** | Free upfront, familiar | Breaks at scale, manual toil | {{WEDGE_VS_DIY}} |
+| **{{COMPETITOR_1}}** | {{COMP_1_STRENGTH}} | {{COMP_1_WEAKNESS}} | {{WEDGE_VS_COMP_1}} |
+| **{{COMPETITOR_2}}** | {{COMP_2_STRENGTH}} | {{COMP_2_WEAKNESS}} | {{WEDGE_VS_COMP_2}} |

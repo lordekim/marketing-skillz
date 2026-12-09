@@ -1,0 +1,17 @@
+{
+  "name": "marketing-skillz",
+  "displayName": "Brand, Identity & Marketing Skillz",
+  "description": "End-to-end 0-to-1 Brand Creation, WCAG-verified Brand Identity & Design Tokens, and Revenue-First Marketing & CRO skills for AI agents—interoperable with lordekim/SEO.",
+  "version": "1.0.0",
+  "author": {
+    "name": "lordekim",
+    "url": "https://github.com/lordekim"
+  },
+  "repository": "https://github.com/lordekim/marketing-skillz",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a complete 0-to-1 brand strategy, name, voice lexicon, and interactive brand identity kit for this project",
+    "Run a fatal-first CRO roast on our landing page and ship code/copy fixes for every conversion leak",
+    "Build our ICP positioning, competitor battlecards, pricing tiers, and a 14-day GTM launch playbook"
+  ]
+}

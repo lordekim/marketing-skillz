@@ -1,0 +1,53 @@
+# {{BRAND_NAME}} — Persona & Funnel Messaging Matrix
+
+> Maps buyer personas across awareness stages so landing pages, outbound emails, and paid ads never pitch the wrong hook to the wrong buyer (`brand/messaging-matrix.md`).
+> Source facts must match `brand/brand-ssot.md`.
+
+---
+
+## 1. Executive Summary & Core Wedge
+- **One-Sentence Positioning:** {{ONE_SENTENCE_POSITIONING}}
+- **Primary Enemy / Status Quo:** {{PRIMARY_ENEMY_OR_STATUS_QUO}}
+- **Core Mechanism ("How"):** {{CORE_MECHANISM}}
+- **Primary Proof Receipt:** {{PRIMARY_PROOF_RECEIPT}}
+
+---
+
+## 2. Messaging by Buyer Persona
+
+### Persona A: The Champion / Practitioner (`{{PERSONA_A_ROLE}}`)
+- **Daily Pain (Verbatim):** *"{{PERSONA_A_PAIN_QUOTE}}"*
+- **Success Metric They Own:** {{PERSONA_A_KPI}}
+- **Primary Hook:** {{PERSONA_A_HOOK}}
+- **Proof Receipt That Wins Them:** {{PERSONA_A_PROOF}}
+- **Fatal Turn-Off (Avoid):** {{PERSONA_A_AVOID}}
+- **Ideal CTA:** `{{PERSONA_A_CTA}}`
+
+### Persona B: The Economic Buyer / Exec (`{{PERSONA_B_ROLE}}`)
+- **Strategic Anxiety:** *"{{PERSONA_B_PAIN_QUOTE}}"*
+- **ROI / Risk Metric They Own:** {{PERSONA_B_KPI}}
+- **Primary Hook:** {{PERSONA_B_HOOK}}
+- **Proof Receipt That Wins Them:** {{PERSONA_B_PROOF}}
+- **Fatal Turn-Off (Avoid):** {{PERSONA_B_AVOID}}
+- **Ideal CTA:** `{{PERSONA_B_CTA}}`
+
+---
+
+## 3. Funnel Stage Messaging Progression
+
+| Stage | Buyer Awareness State | Lead Angle | Required Proof Asset | Channel Fit | CTA |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Unaware / Problem-Aware** | Feels symptom pain; blames manual process | Name the hidden cost of the status quo | Benchmark teardown / cost calculator | X, LinkedIn, HN, Reddit | Read teardown / Run calculator |
+| **2. Solution-Aware** | Evaluating category approaches | Why old architectures fail + our mechanism | Architecture diagram / 90-sec live demo | Homepage, Paid Social, YouTube | Interactive sandbox / Free trial |
+| **3. Product-Aware** | Comparing us vs. Competitor X | Unfair wedge + migration ease + TCO | Battlecard + `[Brand] vs [Competitor]` page | Pricing page, Search Ads, Email drip | Start free / Book 15-min migration |
+| **4. Most-Aware (Decision)** | Ready to buy; blocked by risk/procurement | SOC2/SLA guarantees + risk reversal | Named case study + security packet | Checkout / Trial expiry email | Upgrade now (30-day guarantee) |
+
+---
+
+## 4. Objection Handling Cheat Sheet
+
+| Verbatim Objection | Hidden Fear | 1-Sentence Reframe | Hard Receipt from `brand-ssot.md` |
+| :--- | :--- | :--- | :--- |
+| *"We built something internal for this."* | Switching cost & ego | Internal tools are free to prototype and expensive to maintain. | `{{RECEIPT_VS_INTERNAL}}` |
+| *"We already use {{COMPETITOR_1}}."* | Rip-and-replace pain | Keep them for X, or migrate in 15 minutes with our zero-downtime importer. | `{{RECEIPT_MIGRATION_TIME}}` |
+| *"Is this secure / production-ready?"* | Career/compliance risk | Audited, battle-tested at scale, and backed by contractual SLAs. | `{{RECEIPT_SECURITY_SCALE}}` |

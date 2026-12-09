@@ -1,0 +1,49 @@
+# Competitor Battlecard: {{BRAND_NAME}} vs. {{COMPETITOR_NAME}}
+
+> Internal & GTM positioning battlecard for landing pages, founder sales, paid search conquesting, and comparison pages.
+> **SEO Handoff:** To turn this battlecard into a high-ranking `[Brand] vs [Competitor]` money page with Schema.org JSON-LD, run `/seo vs-pages` using [lordekim/SEO](https://github.com/lordekim/SEO).
+
+---
+
+## 1. 15-Second Snapshot
+- **Competitor:** {{COMPETITOR_NAME}} (`{{COMPETITOR_URL}}`)
+- **Who They Built For:** {{COMPETITOR_TARGET_SEGMENT}}
+- **Their Core Pitch:** *"{{COMPETITOR_PITCH}}"*
+- **Why Buyers Leave Them:** {{PRIMARY_CHURN_REASON}}
+- **Our 1-Sentence Kill-Shot (Honest & Factual):**
+  > "{{COMPETITOR_NAME}} is built for {{THEIR_USE_CASE}}, whereas {{BRAND_NAME}} is purpose-built for {{OUR_USE_CASE}} — delivering {{QUANTIFIED_ADVANTAGE}} without {{THEIR_MAIN_TAX}}."
+
+---
+
+## 2. When We Win vs. When We Walk Away
+### We Win 80%+ of Deals When:
+- {{WIN_CONDITION_1}}
+- {{WIN_CONDITION_2}}
+- {{WIN_CONDITION_3}}
+
+### Walk Away / Disqualify Early When:
+- {{DISQUALIFY_CONDITION_1}} *(Honest disqualification builds massive buyer trust)*
+
+---
+
+## 3. Feature & Mechanism Comparison (Zero Puffery)
+| Dimension | {{BRAND_NAME}} | {{COMPETITOR_NAME}} | Why It Matters to Revenue / Ops |
+| :--- | :--- | :--- | :--- |
+| **Core Architecture** | {{OUR_ARCH}} | {{THEIR_ARCH}} | {{IMPACT_ARCH}} |
+| **Pricing Model** | {{OUR_PRICING}} | {{THEIR_PRICING}} | {{IMPACT_PRICING}} |
+| **Setup / Migration Time** | {{OUR_SETUP_TIME}} | {{THEIR_SETUP_TIME}} | {{IMPACT_SETUP}} |
+| **Key Limit / Bottleneck** | {{OUR_LIMIT}} | {{THEIR_LIMIT}} | {{IMPACT_LIMIT}} |
+
+---
+
+## 4. Discovery "Landmine" Questions
+Ask prospects these neutral questions so they uncover {{COMPETITOR_NAME}}'s architectural ceiling themselves:
+1. *"How are you handling {{SPECIFIC_SCALING_EDGE_CASE}} once volume crosses {{THRESHOLD}}?"*
+2. *"When you add {{SEATS_OR_USAGE}}, how predictable has your renewal invoice been?"*
+3. *"How long does it currently take a new team member to ship their first {{WORKFLOW_UNIT}}?"*
+
+---
+
+## 5. Frictionless Switching Offer
+- **Importer / Migration Path:** {{AUTOMATED_MIGRATION_STEPS}}
+- **Contract Buyout / Overlap Credit:** {{SWITCHING_INCENTIVE}}
