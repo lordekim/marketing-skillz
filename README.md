@@ -96,7 +96,7 @@ git clone https://github.com/lordekim/SEO.git
 | :--- | :--- | :--- |
 | **`brand-creation`** | Master 0-to-1 Brand Genesis pipeline & orchestrator | Runs Discovery $\to$ Strategy $\to$ Naming $\to$ Voice $\to$ Identity $\to$ `brand/` kit |
 | **`brand-strategy`** | Category framing, differentiation & strategic narrative | Marty Neumeier Onlyness Test, 70/30 Jungian Archetypes, Andy Raskin 5-Move Arc |
-| **`brand-naming`** | Startup/product naming, taglines & collision checks | 5 naming territories, Radio Test (`0–100`), TLD DNS + GitHub/npm/PyPI scan |
+| **`brand-naming`** | Naming, taglines, trademark & common-law research | 5 territories, Radio Test (`0–100`), Nice Classes 1–45, USPTO/EUIPO/TÜRKPATENT/WIPO/UKIPO/TMview, phonetic wildcards, common-law & DNS/registry checks |
 | **`brand-voice`** | Verbal identity, style rules & persona messaging | 4-axis voice sliders, channel tone matrix, `We Say / Never Say` lexicon |
 | **`brand-identity`** | Visual system, code tokens, SVGs & interactive board | 2–3 Option Cards $\to$ WCAG 2.2 tokens, CSS/Tailwind exports, SVGs, `brand-board.html` |
 
@@ -153,10 +153,10 @@ Verifies relative luminance contrast ratios across light/dark pairs, flags deute
 python scripts/brand_tokens_wcag.py brand/design-tokens.json --export-dir brand/tokens --strict
 ```
 
-### 2. Brand Naming Linguistic & Namespace Checker (`naming_checker.py`)
-Scores candidate names on spoken Radio-Test clarity (`0–100`), syllable cadence, and checks live DNS/HTTP availability across `.com`, `.ai`, `.io`, `.dev`, `.co`, `.app`, GitHub, npm, and PyPI:
+### 2. Brand Naming, Phonetic Wildcard & Namespace Checker (`naming_checker.py`)
+Scores candidate names on spoken Radio-Test clarity (`0–100`), generates phonetic/wildcard trademark search queries (`*coff*`, `*koff*`) plus direct USPTO/EUIPO/TÜRKPATENT/WIPO/UKIPO/TMview & common-law research links, and checks live DNS/HTTP availability across `.com`, `.ai`, `.io`, `.dev`, `.co`, `.app` (and ccTLDs), GitHub, npm, and PyPI:
 ```bash
-python scripts/naming_checker.py Kestrel Veloce Stratix
+python scripts/naming_checker.py Kestrel Veloce Stratix --category "developer tools" --trademark-links
 ```
 
 ### 3. 25-Point Anti-AI Slop & Brand Voice Linter (`copy_voice_linter.py`)
