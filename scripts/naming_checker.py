@@ -42,17 +42,17 @@ AMBIGUOUS_PATTERNS = [
     (r"(?:ly|ify|io|ai)$", "Common startup suffix — harder trademark differentiation"),
 ]
 
-PHONETIC_SWAPS = [
-    ("ph", "f"),
-    ("f", "ph"),
-    ("c", "k"),
-    ("k", "c"),
-    ("ck", "k"),
-    ("qu", "kw"),
-    ("x", "ks"),
-    ("z", "s"),
-    ("s", "z"),
-    ("y", "i"),
+PHONETIC_REGEX_SWAPS = [
+    (r"c(?=[aouklrt])", "k"),
+    (r"^k", "c"),
+    (r"ck", "k"),
+    (r"ph", "f"),
+    (r"(?<!f)f(?!f)", "ph"),
+    (r"qu", "kw"),
+    (r"x", "ks"),
+    (r"z", "s"),
+    (r"(?<!s)s(?!s)", "z"),
+    (r"y", "i"),
 ]
 
 
@@ -94,10 +94,10 @@ def generate_phonetic_wildcards(name: str) -> List[str]:
     variants: List[str] = []
     for base in list(stems):
         variants.append(base)
-        for src, dst in PHONETIC_SWAPS:
-            if src in base:
-                swapped = base.replace(src, dst, 1)
-                if len(swapped) >= 3:
+        for pattern, repl in PHONETIC_REGEX_SWAPS:
+            if re.search(pattern, base):
+                swapped = re.sub(pattern, repl, base, count=1)
+                if len(swapped) >= 3 and swapped != base:
                     variants.append(swapped)
 
     seen = set()
