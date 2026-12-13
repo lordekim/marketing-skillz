@@ -59,11 +59,11 @@ git clone https://github.com/lordekim/SEO.git
 │   └── logo.svg                           # High-Contrast Plugin & Repository Emblem
 ├── .agents/skills/                        # Native Antigravity Workspace Discovery Root
 ├── skills/                                # Universal Agent Skills Root (Antigravity, Claude, Cursor, Codex)
-│   ├── brand-creation/SKILL.md            # Unified 0-to-1 Brand Genesis Orchestrator
+│   ├── brand-creation/SKILL.md            # 0-to-1 Brand Genesis, Multi-Concept Compare & Pivot
 │   ├── brand-strategy/SKILL.md            # Category Design, Onlyness Statement & 70/30 Archetypes
-│   ├── brand-naming/SKILL.md              # 5-Angle Naming Studio, Radio Test & Namespace Checks
-│   ├── brand-voice/SKILL.md               # Voice Sliders, Channel Tone & Anti-Slop Lexicon
-│   ├── brand-identity/SKILL.md            # Option Cards -> WCAG Tokens, SVGs & HTML Brand Board
+│   ├── brand-naming/SKILL.md              # 5-Angle Naming, Global Parsability & Trademark Clearance
+│   ├── brand-voice/SKILL.md               # Voice Sliders, Channel Tone & Localized Anti-Slop Lexicon
+│   ├── brand-identity/SKILL.md            # Step Subcommands, WCAG + Print CMYK, SVGs & PDF Board
 │   ├── marketing/SKILL.md                 # Master Marketing Orchestrator & lordekim/SEO Bridge
 │   ├── positioning-strategy/SKILL.md      # April Dunford Positioning, ICP, JTBD & Battlecards
 │   ├── copywriting/SKILL.md               # 7-Block Conversion Copywriting (100/100 Anti-Slop)
@@ -94,11 +94,16 @@ git clone https://github.com/lordekim/SEO.git
 
 | Skill | Purpose | Key Frameworks & Outputs |
 | :--- | :--- | :--- |
-| **`brand-creation`** | Master 0-to-1 Brand Genesis pipeline & orchestrator | Runs Discovery $\to$ Strategy $\to$ Naming $\to$ Voice $\to$ Identity $\to$ `brand/` kit |
+| **`brand-creation`** | Master 0-to-1 Brand Genesis pipeline & orchestrator | Runs `create`, `research`, `rebrand`, `compare` (`concepts/<slug>/`), `pivot`, and `audit` $\to$ `brand/` kit |
 | **`brand-strategy`** | Category framing, differentiation & strategic narrative | Marty Neumeier Onlyness Test, 70/30 Jungian Archetypes, Andy Raskin 5-Move Arc |
-| **`brand-naming`** | Naming, taglines, trademark & common-law research | 5 territories, Radio Test (`0–100`), Nice Classes 1–45, USPTO/EUIPO/TÜRKPATENT/WIPO/UKIPO/TMview, phonetic wildcards, common-law & DNS/registry checks |
-| **`brand-voice`** | Verbal identity, style rules & persona messaging | 4-axis voice sliders, channel tone matrix, `We Say / Never Say` lexicon |
-| **`brand-identity`** | Visual system, code tokens, SVGs & interactive board | 2–3 Option Cards $\to$ WCAG 2.2 tokens, CSS/Tailwind exports, SVGs, `brand-board.html` |
+| **`brand-naming`** | Naming, taglines, trademark & common-law research | `generate`, `research`, `compare`, `taglines`: Radio Test (`0–100`), Nice Classes 1–45, USPTO/EUIPO/TÜRKPATENT/WIPO/UKIPO/TMview |
+| **`brand-voice`** | Verbal identity, style rules & persona messaging | 4-axis voice sliders, channel tone matrix, `We Say / Never Say` lexicon, localized tone discipline |
+| **`brand-identity`** | Visual system, print separations, SVGs & PDF brand books | Step subcommands (`explore`, `palette`, `marks`, `print`, `spec`, `dark`, `export`, `wire`), 5-gate logo anatomy loop, CMYK Coated/Uncoated/100% K, `1:1` square icons, `BRAND-IDENTITY.pdf` + `.mhtml` |
+
+#### Step-Level Slash Commands (Run End-to-End or Target Any Step)
+- **`/brand-creation`:** `[create | research | rebrand | strategy | name | voice | identity | compare | pivot | audit]`
+- **`/brand-naming`:** `[generate | research | compare | taglines]`
+- **`/brand-identity`:** `[explore | palette | marks | print | spec | dark | export | wire]`
 
 ### Part II: Marketing, Conversion & Growth Suite (8 Modules)
 
