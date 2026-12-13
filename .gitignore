@@ -4,3 +4,16 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .tmp_test/
+
+# Real-world brand runs, client work & generated decks (keep repo strictly skills/templates/scripts)
+brand/
+brand.zip
+concepts/
+concepts-*/
+color-lab/
+seo/
+*.mhtml
+*.zip
+BRAND-IDENTITY.pdf
+*-palette-review.pdf
+*-brand-review.pdf

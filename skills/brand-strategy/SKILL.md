@@ -10,7 +10,7 @@ description: >-
 user-invocable: true
 argument-hint: "[product-or-repo-path]"
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: brand
 ---
 
@@ -81,7 +81,7 @@ If the user asks about sub-brands or feature names:
 
 ## Output & Persistence
 
-1. Create or update `brand/brand-ssot.md` using `templates/brand-ssot.md.template` (populating Sections 1–6 and 9).
+1. Create or update `brand/brand-ssot.md` using `templates/brand-ssot.md.template` (populating Sections 1–6 and 9). If the user pivots or widens market/geographic scope mid-session, immediately purge all stale narrow-scope wording across the Onlyness statement, narrative, and SSOT rather than leaving legacy assumptions behind.
 2. If `seo/kb/brand-ssot.md` exists in the workspace, keep Sections 1–4 synchronized so [lordekim/SEO](https://github.com/lordekim/SEO) always pulls current facts.
 3. Present a scannable **1-Page Brand Strategy Brief** summarizing:
    - Category Play & Status-Quo Enemy

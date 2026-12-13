@@ -1,99 +1,109 @@
 # {{BRAND_NAME}} — Brand Identity Guidelines
 
-> Visual, typographic, spatial, and verbal design system specification (`brand/BRAND-GUIDELINES.md`).
-> Companion artifacts: `brand/design-tokens.json`, `brand/brand-board.html`, `brand/brand-ssot.md`.
+> Visual, typographic, spatial, print-production, and verbal design system specification (`brand/BRAND-GUIDELINES.md`).
+> Companion artifacts: `brand/design-tokens.json`, `brand/brand-board.html`, `brand/BRAND-IDENTITY.pdf`, `brand/brand-ssot.md`.
 
 ---
 
-## 1. Brand North Star & Aesthetic Direction
+## Brand Scope & Aesthetic Direction
 - **Selected Visual Direction:** {{VISUAL_DIRECTION_NAME}}
 - **Design Thesis:** {{ONE_SENTENCE_DESIGN_THESIS}}
-- **3 Governing Aesthetic Principles:**
+- **Governing Aesthetic Principles:**
   1. **{{PRINCIPLE_1_TITLE}}:** {{PRINCIPLE_1_RULE}}
   2. **{{PRINCIPLE_2_TITLE}}:** {{PRINCIPLE_2_RULE}}
   3. **{{PRINCIPLE_3_TITLE}}:** {{PRINCIPLE_3_RULE}}
 
 ---
 
-## 2. Logo & Mark System
-- **Primary Lockup:** Geometric symbol + set wordmark (`assets/logo-lockup.svg`)
-- **Standalone Mark / Favicon:** High-contrast symbol legible down to `16x16px` (`assets/mark.svg`)
-- **Construction Geometry:** Built on a `24x24` optical grid with `{{STROKE_OR_CORNER_SPEC}}`
-- **Clearspace Rule:** Minimum padding around the lockup equals `1x` the cap-height (`X`) of the wordmark on all four sides.
-- **Minimum Sizes:**
-  - Digital Lockup: `112px` wide
-  - App Icon / Favicon Mark: `16px x 16px`
-- **Prohibited Misuse (Never Do):**
-  - Never stretch, skew, outline, or apply drop-shadows/glows to the mark.
-  - Never render the primary accent mark on surfaces with `< 4.5:1` contrast; switch to monochrome light/dark lockups.
-  - Never place the lockup over busy un-scrimmed photography.
+## Logo System & Compact Square Marks (`assets/`)
+
+### Full Wordmark Lockup (`assets/logo-lockup.svg`)
+- **Construction & Presentation:** {{WORDMARK_PRESENTATION_AND_GEOMETRY_SPEC}}
+- **Clearspace Rule:** Maintain minimum `0.5x` the mark height on all four sides.
+- **Minimum Width:** `>= 140px` target (`110px` hard minimum on digital screens; below `110px`, switch to `icon-square-*`).
+
+### Compact Square Marks — `1:1` Ratio (`<= 64px`)
+For favicons (`16x16px`, `32x32px`), app icons, social avatars, and small stamps, **drop the horizontal wordmark** and center only the compact symbol on a `48x48` optical grid (`~12%` breathing margin):
+- **Light Square (`assets/icon-square-light.svg`):** Light canvas tile + full-color mark.
+- **Dark Square (`assets/icon-square-dark.svg`):** Dark brand tile + inverted mark.
+- **Transparent Square (`assets/icon-square-transparent.svg`):** Cutout vector for favicons and overlays.
+
+### Prohibited Usage
+- Never stretch, skew, or apply drop shadows/gradients to vector logo paths.
+- Never render the full wordmark below `110px` width or substitute a generic scaled font glyph for custom-drawn logo paths.
+
+### Web, Email, Print & Packaging Deployment Matrix
+
+| Deployment Surface | Asset Class | Format & Dimensions | Integration Spec |
+| :--- | :--- | :--- | :--- |
+| **Website Navbar & Hero Headers** | Full Lockup | `SVG` (`logo-lockup.svg`) | Render at `>= 140px` width (`110px` floor); swap tokens on light/dark theme |
+| **Favicons, PWA & Social Avatars** | Compact `1:1` Mark (no text) | `SVG` (`icon-square-*.svg`) · `48x48` grid | Scales cleanly to `64px`, `32px`, and `16px` |
+| **HTML Email, ERP & OG Cards** | Lockup or Square Export | Transparent `PNG` (`@2x`: `480w` / `512px` / `180px`) | Use raster `PNG` only where platforms strip `.svg` |
+| **Offset Brochures & Spec Sheets** | Print-Safe Lockup | `SVG / PDF` (`logo-lockup-print-coated.svg`) | `< 285% TAC`; `100% K` overprint on `< 18pt` wordmark paths |
+| **Packaging, Cartons & Stencils** | Single-Plate Stencil | `EPS / SVG` (`icon-square-1color-ink.svg`) | Single `100% K` knockout plate for flexo and ink stamps |
 
 ---
 
-## 3. Color Architecture & WCAG 2.2 Verification
+## Color Architecture & WCAG 2.2 Verification
 
-All color pairings are programmatically verified via `python scripts/brand_tokens_wcag.py brand/design-tokens.json`.
+All color pairings are programmatically verified via `python scripts/brand_tokens_wcag.py brand/design-tokens.json --strict`.
 
 ### 60 / 30 / 10 Composition Rule
 - **60% Dominant Canvas:** `surface.canvas` and `surface.elevated` neutrals carry layout breathing room.
-- **30% Structural Contrast:** `ink.primary`, `ink.secondary`, and `border.subtle` establish hierarchy.
-- **10% Focal Signal:** `brand.primary` and `brand.accent` reserved strictly for primary CTAs, active states, and focal data highlights.
+- **30% Structural Contrast:** `ink.primary`, `ink.muted`, and `border.subtle` establish hierarchy.
+- **10% Focal Signal:** `brand.primary` and `brand.accent` reserved strictly for primary CTAs, active states, and focal highlights.
 
-### Core Palette
-| Token | Role | Light HEX | Dark HEX | OKLCH (Light) |
+### Core Digital Palette
+| Token | Role | Light HEX | Dark HEX | Verified Contrast Ratio |
 | :--- | :--- | :--- | :--- | :--- |
-| `brand.primary` | Primary CTA & focal brand signal | `{{PRIMARY_LIGHT_HEX}}` | `{{PRIMARY_DARK_HEX}}` | `{{PRIMARY_OKLCH}}` |
-| `brand.accent` | Secondary highlight & interactive accent | `{{ACCENT_LIGHT_HEX}}` | `{{ACCENT_DARK_HEX}}` | `{{ACCENT_OKLCH}}` |
-| `surface.canvas` | Page background | `{{CANVAS_LIGHT_HEX}}` | `{{CANVAS_DARK_HEX}}` | `{{CANVAS_OKLCH}}` |
-| `surface.elevated` | Cards, modals, panels | `{{ELEVATED_LIGHT_HEX}}` | `{{ELEVATED_DARK_HEX}}` | `{{ELEVATED_OKLCH}}` |
-| `ink.primary` | Headlines & body text | `{{INK_LIGHT_HEX}}` | `{{INK_DARK_HEX}}` | `{{INK_OKLCH}}` |
-| `ink.muted` | Supporting captions & metadata | `{{MUTED_LIGHT_HEX}}` | `{{MUTED_DARK_HEX}}` | `{{MUTED_OKLCH}}` |
-| `border.subtle` | Structural dividers & card borders | `{{BORDER_LIGHT_HEX}}` | `{{BORDER_DARK_HEX}}` | `{{BORDER_OKLCH}}` |
+| `brand.primary` | Primary CTA & focal signal | `{{PRIMARY_LIGHT_HEX}}` | `{{PRIMARY_DARK_HEX}}` | `{{PRIMARY_RATIO}}` |
+| `brand.accent` | Secondary focal accent | `{{ACCENT_LIGHT_HEX}}` | `{{ACCENT_DARK_HEX}}` | `{{ACCENT_RATIO}}` |
+| `surface.canvas` | Page background | `{{CANVAS_LIGHT_HEX}}` | `{{CANVAS_DARK_HEX}}` | `{{CANVAS_RATIO}}` |
+| `surface.elevated` | Cards, modals, panels | `{{ELEVATED_LIGHT_HEX}}` | `{{ELEVATED_DARK_HEX}}` | — |
+| `ink.primary` | Headlines & body text | `{{INK_LIGHT_HEX}}` | `{{INK_DARK_HEX}}` | `{{INK_RATIO}}` |
+| `ink.muted` | Supporting captions & metadata | `{{MUTED_LIGHT_HEX}}` | `{{MUTED_DARK_HEX}}` | `{{MUTED_RATIO}}` |
+| `border.subtle` | Structural hairline dividers | `{{BORDER_LIGHT_HEX}}` | `{{BORDER_DARK_HEX}}` | — |
 
-### Semantic Feedback States
-- **Success:** `{{SUCCESS_HEX}}` (Verified AA against surface)
-- **Warning:** `{{WARNING_HEX}}` (Pair with dark ink on badge fills)
-- **Danger:** `{{DANGER_HEX}}` (Destructive actions & validation errors)
-- **Info:** `{{INFO_HEX}}` (System banners & neutral callouts)
+> **Dark Theme UI Surface Pair:** Dark mode (`[data-theme="dark"]`) maps surfaces to `{{CANVAS_DARK_HEX}}` canvas, `{{ELEVATED_DARK_HEX}}` elevated cards, `{{BORDER_DARK_HEX}}` hairlines, `{{INK_DARK_HEX}}` primary ink, and `{{PRIMARY_DARK_HEX}}` accessible CTAs. Dedicated static dark-mode preview frame included in `brand/BRAND-IDENTITY.pdf`.
 
 ---
 
-## 4. Typography System
+## Print-Safe CMYK, Uncoated Stock & Symbol Separations
 
-### Font Stack & Licensing
-| Role | Primary Family | License | Web / System Fallback Stack |
+Digital sRGB values shift dark on coated press stock and desaturate on absorbent uncoated/kraft paper. Keep total ink coverage (TAC) under `285%–300%`.
+
+*Note on spot inks: Pantone solid codes listed below are visual reference equivalents only. Verify physical press drawdowns against an official Pantone Formula Guide before signing off production runs.*
+
+| Role | Screen sRGB (HEX) | CMYK Coated (`C-M-Y-K` · TAC · Sim) | CMYK Uncoated / Kraft (`C-M-Y-K` · TAC · Sim) | Pantone Visual Ref |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary** | `{{PRIMARY_LIGHT_HEX}}` | `{{PRIMARY_CMYK_C}}` | `{{PRIMARY_CMYK_U}}` | `{{PRIMARY_PMS}}` |
+| **Accent** | `{{ACCENT_LIGHT_HEX}}` | `{{ACCENT_CMYK_C}}` | `{{ACCENT_CMYK_U}}` | `{{ACCENT_PMS}}` |
+| **Display Black (`>= 18pt`)** | `{{INK_LIGHT_HEX}}` | `45-25-45-92 (207%)` · `#182018` | `35-20-35-90 (180%)` · `#2A3228` | `4C Rich Black` |
+| **Body (`< 18pt`) & Fine Paths** | `{{INK_LIGHT_HEX}}` | `0-0-0-100 (100% K)` · `#181818` | `0-0-0-100 (100% K)` · `#2A2928` | `100% K Overprint` |
+| **Substrate Base** | `{{CANVAS_LIGHT_HEX}}` | `0-0-0-0 (Unprinted Stock)` | `0-0-0-0 (Cotton / Kraft Stock)` | `0% Ink` |
+
+- **Print-Safe Symbol Files (`assets/`):** `logo-lockup-print-coated.svg`, `icon-square-print-coated.svg`, `icon-square-print-uncoated.svg`, and `icon-square-1color-ink.svg`.
+
+---
+
+## Typography, Spatial Rhythm & Verbal Voice
+
+### Font Stack & Web Licensing
+| Role | Primary Family | License | Usage & Web Integration |
 | :--- | :--- | :--- | :--- |
-| **Display / Headings** | `{{DISPLAY_FONT}}` | OFL / Open Source | `'{{DISPLAY_FONT}}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` |
-| **Body / UI** | `{{BODY_FONT}}` | OFL / Open Source | `'{{BODY_FONT}}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` |
-| **Monospace / Data** | `{{MONO_FONT}}` | OFL / Open Source | `'{{MONO_FONT}}', ui-monospace, 'Cascadia Code', Consolas, monospace` |
+| **Wordmark / Accent** | `{{WORDMARK_FONT}}` | OFL / Google Font | Open web font usable for narrow display callouts via Google Fonts CSS; render primary navbar logo via `logo-lockup.svg` so custom geometry stays locked |
+| **Display / Headings** | `{{DISPLAY_FONT}}` | OFL / Google Font | Page titles, section headers, table column headers (`-0.02em` tracking) |
+| **Body & Numeric Specs** | `{{BODY_FONT}}` | OFL / Google Font | `16px` base, `1.60` line-height, `tabular-nums` enabled for HEX, CMYK, pricing, and metrics |
 
-### Modular Type Scale
-| Token | Size (`rem` / `px`) | Line Height | Tracking | Weight | Usage |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `text-display` | `3.5rem` (`56px`) | `1.06` | `-0.03em` | `700` | Hero value proposition H1 |
-| `text-h1` | `2.5rem` (`40px`) | `1.12` | `-0.025em` | `700` | Page titles |
-| `text-h2` | `1.875rem` (`30px`) | `1.20` | `-0.02em` | `600` | Section headers |
-| `text-h3` | `1.375rem` (`22px`) | `1.30` | `-0.01em` | `600` | Card & feature titles |
-| `text-body-lg` | `1.125rem` (`18px`) | `1.60` | `0em` | `400` | Hero subheadlines & lead paragraphs |
-| `text-body` | `1rem` (`16px`) | `1.60` | `0em` | `400` | Standard prose (`65ch` max measure) |
-| `text-caption` | `0.875rem` (`14px`) | `1.45` | `0.01em` | `500` | Metadata, form hints, proof badges |
-| `text-overline` | `0.75rem` (`12px`) | `1.35` | `0.08em` | `600` | Eyebrow labels (`UPPERCASE` or mono) |
+### Grid & Spatial Rules
+- **Base Unit:** `4px` (`0.25rem`) spatial rhythm; reading prose capped at `65ch`.
+- **Corner Radii:** Controls `{{RADIUS_SM}}` · Cards `{{RADIUS_MD}}` · Modals `{{RADIUS_LG}}`.
+- **Borders:** Prefer `1px solid var(--border-subtle)` hairlines over drop shadows.
+- **Voice Rule:** Mechanism and verifiable receipts beat generic adjectives. Keep technical documentation crisp and neutral.
 
 ---
 
-## 5. Spatial Grid, Shape & Motion
-- **Base Unit:** `4px` (`0.25rem`) spatial rhythm; macro section padding `64px` mobile / `112px` desktop.
-- **Max Content Container:** `1200px` (`75rem`) with `24px` outer gutters; reading prose capped at `65ch`.
-- **Corner Radii:** Controls `{{RADIUS_SM}}` · Cards `{{RADIUS_MD}}` · Modals `{{RADIUS_LG}}` · Pills `9999px`.
-- **Borders & Elevation:** Prefer `1px solid var(--border-subtle)` hairlines over muddy drop shadows.
-- **Motion Signature:** `180ms cubic-bezier(0.22, 1, 0.36, 1)` for micro-interactions; always respect `prefers-reduced-motion`.
-
----
-
-## 6. Art Direction & AI Visual Generation Prompts
+## Optional Art Direction & Photography (Opt-In)
+*(Include photography or AI moodboard assets only when explicitly requested by the brand brief; keep out of the core technical identity PDF unless requested.)*
 - **Photography / Visual World:** {{PHOTOGRAPHY_DIRECTION}}
-- **Iconography:** `1.75px` uniform stroke, `{{ICON_JOIN_STYLE}}` joins, `24x24` grid, zero decorative multi-color gradients.
-- **Master AI Prompt Prefix (for `image-generator` / Midjourney / Flux):**
-  > `{{AI_ART_DIRECTION_PROMPT_TEMPLATE}}`
-- **Negative Prompt Guardrails:**
-  > `No generic glowing blue AI brains, no isometric purple SaaS blobs, no fake stock-photo handshakes, no illegible garbled text overlays.`
+- **Negative Prompt Guardrails:** `No generic glowing blue AI brains, no isometric purple SaaS blobs, no fake stock-photo handshakes, no garbled text overlays.`

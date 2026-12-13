@@ -12,9 +12,9 @@ description: >-
   to name a brand/product, research whether a brand name is available, check
   trademarks or Nice classes, or write taglines.
 user-invocable: true
-argument-hint: "[brand-name-to-research | product-description]"
+argument-hint: "[generate | research | compare | taglines] [name-or-brief]"
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
   category: brand
 ---
 
@@ -22,18 +22,22 @@ metadata:
 
 Great brand names compress positioning into a single high-recall word that passes the **Podcast/Radio Test**, resists typos, owns clean digital handles, and survives both **official trademark examination** and **common-law commercial conflict checks**.
 
-This skill operates in two entry modes:
-1. **0-to-1 Naming & Tagline Generation:** Brainstorm 12–15 candidates across 5 creative territories, score them programmatically, screen the finalists for trademark/common-law conflicts, and pair them with high-recall taglines.
-2. **Deep Brand Availability & Trademark Research:** Audit one specific name (or a batch of candidates) across official regional registries, Nice Classes 1–45, phonetic/wildcard equivalents, and unregistered common-law commercial usage.
+This skill operates via 4 economical step commands (or runs end-to-end by default):
+- `/brand-naming generate [brief]` — Brainstorm 12–15 globally parsable candidates across 5 territories and automatically run `naming_checker.py` + preliminary Nice-class & common-law screens in one pass.
+- `/brand-naming research [name(s)]` — Deep trademark clearance across regional registries (USPTO, EUIPO, TÜRKPATENT, WIPO, UK IPO, TMview), Nice Classes 1–45, phonetic wildcards, corporate entities, and common-law usage.
+- `/brand-naming compare [territories]` — Spin up parallel naming/etymology territories in isolated `concepts/<slug>/` folders with a side-by-side comparison board.
+- `/brand-naming taglines [name]` — Pair a locked name with 3 sharp tagline architectures (Category Redefinition, Imperative Mechanism, Quantified Contrast).
 
 ---
 
-## Anti-Cliche Naming Bans
+## Anti-Cliche Naming Bans & Quality Gates
 
 Never pad a shortlist with lazy startup tropes unless explicitly requested:
 - **Ban dropped-vowel desperation:** `Flckr`-style `Vndrr`, `Kstlr`, `Qckly` (fails spoken word-of-mouth every time).
 - **Ban generic `-ify` / `-ly` / `-Hub` / `-Stack` / `-AI` suffixes** glued onto bland nouns (`Workflowify`, `SyncHubAI`).
-- **Ban generic or merely descriptive dictionary words inside the exact same Nice trademark class:** Naming a cloud database *"Database"* or a shipping app *"Parcel"* is legally unprotectable on principal registers.
+- **Ban generic or merely descriptive dictionary words inside the exact same Nice trademark class:** Naming a cloud database *"Database"* or a coffee trader *"GreenBeanCo"* is shallow and legally unprotectable on principal registers.
+- **Global Parsability Gate:** For international brands, every candidate must be effortlessly readable and pronounceable across regions—avoid dense consonant clusters, ambiguous silent letters, or visual double-letter collisions (and when exploring multiple cultural/etymological territories, organize concepts into isolated comparison folders `concepts/<slug>/`).
+- **Zero-Lazy-Pass Research Mandate:** Never present an unverified shortlist and ask *"should I check domains and trademarks too?"* Always run `scripts/naming_checker.py` + Nice class mapping + official registry queries + common-law/domain sweeps automatically in the same pass before presenting finalists.
 
 ---
 

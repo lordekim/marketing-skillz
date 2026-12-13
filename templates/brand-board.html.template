@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{BRAND_NAME}} — Interactive Brand Identity Board</title>
+  <title>{{BRAND_NAME}} — Brand Identity Board</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --brand-primary: #0F4C81;
@@ -23,7 +23,6 @@
       --brand-text: #0F4C81;
       --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 16px;
@@ -42,249 +41,217 @@
       --brand-text: #73B4F2;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--surface-canvas);
-      color: var(--ink-primary);
-      font-family: var(--font-body);
-      line-height: 1.6;
-      transition: background 180ms ease, color 180ms ease;
-      padding-bottom: 5rem;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: var(--surface-canvas); color: var(--ink-primary); font-family: var(--font-body); line-height: 1.6; padding-bottom: 4rem; transition: background 180ms ease, color 180ms ease; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
-    header.topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--surface-elevated);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1rem 0;
-    }
+    header.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 0.9rem 0; }
     .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .brand-lockup { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
-    .badge {
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
-      padding: 0.25rem 0.625rem; border-radius: 999px;
-      background: var(--surface-subtle); color: var(--ink-muted); border: 1px solid var(--border-subtle);
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-body); font-weight: 600; font-size: 0.875rem;
-      padding: 0.625rem 1.125rem; border-radius: var(--radius-sm);
-      border: 1px solid transparent; cursor: pointer; transition: all 160ms ease;
-      text-decoration: none;
-    }
-    .btn-primary { background: var(--brand-primary); color: var(--brand-on-primary); }
-    .btn-primary:hover { background: var(--brand-primary-hover); }
-    .btn-outline { background: var(--surface-elevated); color: var(--ink-primary); border-color: var(--border-subtle); }
-    .btn-outline:hover { background: var(--surface-subtle); }
+    .brand-lockup { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; padding: 0.55rem 1.05rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--surface-elevated); color: var(--ink-primary); cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--brand-primary); color: var(--brand-on-primary); border-color: transparent; }
 
-    section { margin-top: 3.5rem; }
-    .section-eyebrow {
-      font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--brand-text); margin-bottom: 0.375rem; font-weight: 600;
-    }
-    .section-title { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-    .card {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-    }
-
-    /* Logo Lockup Cards */
-    .logo-stage {
-      height: 164px; border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--border-subtle); margin-bottom: 0.75rem;
-    }
-    .stage-light { background: #FAF9F6; color: #141619; }
-    .stage-dark { background: #0D1014; color: #F3F5F8; }
-    .stage-brand { background: #0F4C81; color: #FFFFFF; }
-
-    /* Color Swatches */
-    .swatch {
-      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-      overflow: hidden; background: var(--surface-elevated); cursor: pointer;
-    }
-    .swatch-fill { height: 88px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0.5rem; }
-    .swatch-meta { padding: 0.875rem; }
-    .swatch-name { font-weight: 600; font-size: 0.875rem; }
-    .swatch-code { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.2rem; }
-    .wcag-pill {
-      font-family: var(--font-mono); font-size: 0.68rem; padding: 0.15rem 0.45rem;
-      border-radius: 4px; background: rgba(0, 0, 0, 0.55); color: #fff;
-    }
-
-    /* Typography Specimen */
-    .type-row {
-      display: grid; grid-template-columns: 160px 1fr; gap: 1.25rem;
-      padding: 1.125rem 0; border-bottom: 1px solid var(--border-subtle); align-items: baseline;
-    }
-    .type-row:last-child { border-bottom: none; }
-    .type-spec { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); }
-
-    /* Live Hero Preview */
-    .hero-preview {
-      padding: 3rem 2.5rem; border-radius: var(--radius-lg);
-      background: var(--surface-elevated); border: 1px solid var(--border-subtle);
-    }
-    .hero-h1 {
-      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.25rem);
-      line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; margin: 0.75rem 0 1rem;
-    }
-    .hero-sub { font-size: 1.125rem; color: var(--ink-muted); max-width: 56ch; margin-bottom: 1.5rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-
-    /* Voice Columns */
-    .voice-list { list-style: none; margin-top: 0.75rem; }
-    .voice-list li { padding: 0.45rem 0; border-bottom: 1px dashed var(--border-subtle); font-size: 0.925rem; }
-    .voice-list li:last-child { border-bottom: none; }
-    .toast {
-      position: fixed; bottom: 1.5rem; right: 1.5rem;
-      background: var(--ink-primary); color: var(--surface-canvas);
-      font-family: var(--font-mono); font-size: 0.8rem;
-      padding: 0.6rem 1rem; border-radius: var(--radius-sm);
-      opacity: 0; pointer-events: none; transition: opacity 160ms ease;
-    }
+    section { margin-top: 2.4rem; }
+    .eyebrow { font-family: var(--font-display); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-text); margin-bottom: 0.35rem; font-weight: 600; }
+    h2 { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .num { font-variant-numeric: tabular-nums; }
+    code { font-family: var(--font-body); font-weight: 600; font-size: 0.92em; background: var(--surface-subtle); color: var(--ink-primary); padding: 0.06rem 0.3rem; border-radius: 3px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; }
+    .stage { height: 145px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-subtle); margin-bottom: 0.55rem; padding: 1rem; }
+    .swatch { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-elevated); cursor: pointer; }
+    .swatch-fill { height: 76px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0.5rem; }
+    .pill { font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0.16rem 0.48rem; border-radius: 4px; background: rgba(17, 23, 15, 0.76); color: #fff; }
+    .scale-row { display: flex; align-items: flex-end; gap: 1.15rem; padding-top: 0.35rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    .spec-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.44; }
+    .spec-list strong { color: var(--ink-primary); }
+    .tech-title { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-text); margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem; }
+    .print-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; font-variant-numeric: tabular-nums; }
+    .print-table th { text-align: left; font-family: var(--font-display); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); background: var(--surface-subtle); padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border-subtle); }
+    .print-table td { padding: 0.42rem 0.65rem; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; line-height: 1.32; }
+    .print-table tr:last-child td { border-bottom: none; }
+    .chip-row { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+    .chip { width: 30px; height: 20px; border-radius: 4px; border: 1px solid rgba(17, 23, 15, 0.18); flex-shrink: 0; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--ink-primary); color: var(--surface-canvas); font-size: 0.8rem; padding: 0.55rem 0.95rem; border-radius: var(--radius-sm); opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
     .toast.visible { opacity: 1; }
+
+    @page { size: A4 landscape; margin: 12mm 14mm; }
+    @media print {
+      header.topbar { position: static !important; }
+      .no-print { display: none !important; }
+      section, .card, .swatch, tr { break-inside: avoid; page-break-inside: avoid; }
+      .page-break { break-before: page; page-break-before: always; break-after: page; page-break-after: always; margin-top: 0 !important; }
+      .page-start { break-before: page; page-break-before: always; margin-top: 0 !important; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-lockup">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="7" fill="var(--brand-primary)" />
-          <path d="M8 19L14 8L20 19H16.6L14 13.8L11.4 19H8Z" fill="var(--brand-on-primary)" />
-        </svg>
-        <span>{{BRAND_NAME}}</span>
-        <span class="badge">{{VISUAL_DIRECTION_NAME}}</span>
+        <img src="assets/icon-square-light.svg" alt="{{BRAND_NAME}}" width="32" height="32" />
+        <span>{{BRAND_NAME}} · Identity Board</span>
       </div>
-      <div style="display:flex; gap:0.625rem; align-items:center;">
-        <span class="badge">WCAG 2.2 Verified</span>
-        <button class="btn btn-outline" id="themeToggle" type="button">Toggle Dark / Light</button>
+      <div class="no-print" style="display:flex; gap:0.6rem; align-items:center;">
+        <button class="btn" id="themeToggle" type="button">Theme Mode</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. Brand Essence & Live Hero Preview -->
-    <section>
-      <div class="section-eyebrow">01 / Brand North Star & Hero Application</div>
-      <h2 class="section-title">Live Landing Page Hero Specimen</h2>
-      <div class="hero-preview">
-        <span class="badge">{{MARKET_CATEGORY}}</span>
-        <h1 class="hero-h1">{{HERO_HEADLINE}}</h1>
-        <p class="hero-sub">{{HERO_SUBHEADLINE}}</p>
-        <div class="hero-actions">
-          <a href="#tokens" class="btn btn-primary">{{PRIMARY_CTA}}</a>
-          <a href="#voice" class="btn btn-outline">View Architecture Specs</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Logo & Mark System -->
-    <section>
-      <div class="section-eyebrow">02 / Mark & Lockup Geometry</div>
-      <h2 class="section-title">Logo System Across Surfaces</h2>
-      <div class="grid-3">
-        <div>
-          <div class="logo-stage stage-light">
-            <div class="brand-lockup">
-              <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#0F4C81"/><path d="M8 19L14 8L20 19H16.6L14 13.8L11.4 19H8Z" fill="#FFFFFF"/></svg>
-              <span>{{BRAND_NAME}}</span>
-            </div>
-          </div>
-          <p class="type-spec">Primary Lockup · Light Canvas (`#FAF9F6`)</p>
-        </div>
-        <div>
-          <div class="logo-stage stage-dark">
-            <div class="brand-lockup">
-              <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#5CA4EA"/><path d="M8 19L14 8L20 19H16.6L14 13.8L11.4 19H8Z" fill="#09131F"/></svg>
-              <span>{{BRAND_NAME}}</span>
-            </div>
-          </div>
-          <p class="type-spec">Inverted Lockup · Dark Canvas (`#0D1014`)</p>
-        </div>
-        <div>
-          <div class="logo-stage stage-brand">
-            <svg width="44" height="44" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="rgba(255,255,255,0.16)"/><path d="M8 19L14 8L20 19H16.6L14 13.8L11.4 19H8Z" fill="#FFFFFF"/></svg>
-          </div>
-          <p class="type-spec">Standalone App Mark / 16px Favicon</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Color Architecture -->
-    <section id="tokens">
-      <div class="section-eyebrow">03 / Color Architecture (Click Any Swatch to Copy HEX)</div>
-      <h2 class="section-title">60 / 30 / 10 Token Palette</h2>
-      <div class="grid-4">
-        <div class="swatch" data-hex="#0F4C81">
-          <div class="swatch-fill" style="background:#0F4C81;"><span class="wcag-pill">AA 8.6:1</span></div>
-          <div class="swatch-meta"><div class="swatch-name">brand.primary</div><div class="swatch-code">#0F4C81</div></div>
-        </div>
-        <div class="swatch" data-hex="#D95D39">
-          <div class="swatch-fill" style="background:#D95D39;"><span class="wcag-pill">AA Large 3.7:1</span></div>
-          <div class="swatch-meta"><div class="swatch-name">brand.accent</div><div class="swatch-code">#D95D39</div></div>
-        </div>
-        <div class="swatch" data-hex="#FAF9F6">
-          <div class="swatch-fill" style="background:#FAF9F6;"><span class="wcag-pill">60% Canvas</span></div>
-          <div class="swatch-meta"><div class="swatch-name">light.canvas</div><div class="swatch-code">#FAF9F6</div></div>
-        </div>
-        <div class="swatch" data-hex="#141619">
-          <div class="swatch-fill" style="background:#141619;"><span class="wcag-pill">AAA 17.2:1</span></div>
-          <div class="swatch-meta"><div class="swatch-name">light.ink</div><div class="swatch-code">#141619</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Typography Specimen -->
-    <section>
-      <div class="section-eyebrow">04 / Typography Scale</div>
-      <h2 class="section-title">Display, Body & Monospace Hierarchy</h2>
-      <div class="card">
-        <div class="type-row">
-          <div class="type-spec">Display · 56px / 1.06<br/>Space Grotesk 700</div>
-          <div style="font-family:var(--font-display); font-size:2.5rem; font-weight:700; line-height:1.08; letter-spacing:-0.03em;">Mechanism beats vague adjectives.</div>
-        </div>
-        <div class="type-row">
-          <div class="type-spec">Heading 2 · 30px / 1.20<br/>Space Grotesk 600</div>
-          <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:600; line-height:1.2; letter-spacing:-0.02em;">Built for sub-5ms edge synchronization</div>
-        </div>
-        <div class="type-row">
-          <div class="type-spec">Body · 16px / 1.60<br/>Plus Jakarta Sans 400</div>
-          <div style="max-width:65ch;">Every claim on a revenue page is anchored to a verifiable benchmark, architectural fact, or named customer outcome from <code>brand/brand-ssot.md</code>.</div>
-        </div>
-        <div class="type-row">
-          <div class="type-spec">Mono · 14px / 1.45<br/>JetBrains Mono 500</div>
-          <div style="font-family:var(--font-mono); font-size:0.875rem; color:var(--brand-text);">p99_read_latency: 4.2ms · regions: 12 · egress_fee: $0.00</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Brand Voice & Anti-Slop Guardrails -->
-    <section id="voice">
-      <div class="section-eyebrow">05 / Verbal Identity</div>
-      <h2 class="section-title">Voice & Anti-Slop Guardrails</h2>
+    <!-- Page 1: Primary & Inverted Lockups + Compact Square Marks -->
+    <section style="margin-top:1.6rem;">
+      <div class="eyebrow">Wordmark System</div>
+      <h2>Primary &amp; Inverted Lockups</h2>
       <div class="grid-2">
+        <div>
+          <div class="stage" style="background:#FAF9F6;"><img src="assets/logo-lockup.svg" alt="{{BRAND_NAME}} Light Lockup" style="width:240px;" /></div>
+          <p class="num" style="font-size:0.74rem; color:var(--ink-muted);">Light Canvas ({{CANVAS_LIGHT_HEX}}) · Primary {{PRIMARY_LIGHT_HEX}} · Ink {{INK_LIGHT_HEX}}</p>
+        </div>
+        <div>
+          <div class="stage" style="background:#0D1014;"><img src="assets/logo-lockup-dark.svg" alt="{{BRAND_NAME}} Dark Lockup" style="width:240px;" /></div>
+          <p class="num" style="font-size:0.74rem; color:var(--ink-muted);">Dark Canvas ({{CANVAS_DARK_HEX}}) · Primary {{PRIMARY_DARK_HEX}} · Ink {{INK_DARK_HEX}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:1.5rem;">
+      <div class="eyebrow">Compact Square Marks</div>
+      <h2>Favicons, App Icons &amp; Social Avatars</h2>
+      <div class="grid-3">
         <div class="card">
-          <span class="badge" style="color:#166534;">WE SAY (Mechanism & Proof)</span>
-          <ul class="voice-list">
-            <li>"{{WE_SAY_EXAMPLE_1}}"</li>
-            <li>"{{WE_SAY_EXAMPLE_2}}"</li>
-            <li>"Zero egress fees across all 12 edge regions."</li>
+          <h3>Light Square</h3>
+          <div class="stage" style="height:96px; background:#F1EFEA;"><img src="assets/icon-square-light.svg" alt="Light Square" width="56" height="56" /></div>
+          <div class="scale-row">
+            <img src="assets/icon-square-light.svg" width="40" height="40" alt="" /><span>48px</span>
+            <img src="assets/icon-square-light.svg" width="28" height="28" alt="" /><span>32px</span>
+            <img src="assets/icon-square-light.svg" width="16" height="16" alt="" /><span>16px</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Dark Square</h3>
+          <div class="stage" style="height:96px; background:#0D1014;"><img src="assets/icon-square-dark.svg" alt="Dark Square" width="56" height="56" /></div>
+          <div class="scale-row">
+            <img src="assets/icon-square-dark.svg" width="40" height="40" alt="" /><span>48px</span>
+            <img src="assets/icon-square-dark.svg" width="28" height="28" alt="" /><span>32px</span>
+            <img src="assets/icon-square-dark.svg" width="16" height="16" alt="" /><span>16px</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Transparent Cutout</h3>
+          <div class="stage" style="height:96px; background:#FFFFFF;"><img src="assets/icon-square-transparent.svg" alt="Transparent Square" width="56" height="56" /></div>
+          <div class="scale-row">
+            <img src="assets/icon-square-transparent.svg" width="40" height="40" alt="" /><span>48px</span>
+            <img src="assets/icon-square-transparent.svg" width="28" height="28" alt="" /><span>32px</span>
+            <img src="assets/icon-square-transparent.svg" width="16" height="16" alt="" /><span>16px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Dedicated Technical Specification & Deployment Architecture -->
+    <section class="page-break">
+      <div class="eyebrow">Technical Specification &amp; Architecture</div>
+      <h2>Wordmark Geometry, Typography System &amp; Web Deployment</h2>
+      <div class="spec-grid">
+        <div class="card">
+          <div class="tech-title">Logo Anatomy &amp; Word Presentation</div>
+          <ul class="spec-list">
+            <li><strong>Wordmark Presentation:</strong> {{WORDMARK_PRESENTATION_NOTE}}</li>
+            <li><strong>Custom Symbol Geometry:</strong> {{SYMBOL_GEOMETRY_NOTE}}</li>
+            <li><strong>Clearspace &amp; Vector Integrity:</strong> Keep minimum 0.5x mark height clearspace on all four sides; never apply gradients, drop shadows, or distortion.</li>
           </ul>
         </div>
         <div class="card">
-          <span class="badge" style="color:#B91C1C;">NEVER SAY (Banned AI Slop)</span>
-          <ul class="voice-list">
-            <li>"Unlock the power of seamless next-generation workflows."</li>
-            <li>"Supercharge your business in today's fast-paced landscape."</li>
-            <li>"Revolutionary all-in-one platform built for scale."</li>
+          <div class="tech-title">Typography Stack &amp; Website Integration</div>
+          <ul class="spec-list">
+            <li><strong>Wordmark / Accent Font:</strong> {{WORDMARK_FONT_WEB_NOTE}}</li>
+            <li><strong>Display Headings:</strong> {{DISPLAY_FONT}} (600, 700) for H1/H2 headers and table columns.</li>
+            <li><strong>Body &amp; Numeric Data:</strong> {{BODY_FONT}} (400–700, <code>tabular-nums</code>) for prose, HEX codes, and metrics.</li>
+            <li><strong>Print Black Rule:</strong> Set body copy below 18pt and fine SVG wordmark paths in 100% K process black rather than 4C Rich Black.</li>
           </ul>
+        </div>
+      </div>
+      <table class="print-table">
+        <thead>
+          <tr><th>Deployment Surface</th><th>Asset Class</th><th>Format &amp; Dimensions</th><th>Sizing &amp; Integration Spec</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Website Navbar &amp; Headers</strong></td><td>Full Lockup</td><td>SVG (<code>logo-lockup.svg</code>)</td><td>Render at &gt;= 140px width (110px floor); switch theme fill tokens cleanly.</td></tr>
+          <tr><td><strong>Favicons, PWA &amp; Avatars</strong></td><td>Compact 1:1 Mark (no text)</td><td>SVG (<code>icon-square-*.svg</code>)</td><td>48x48 optical grid (~12% padding); legible down to 16px.</td></tr>
+          <tr><td><strong>HTML Email, ERP &amp; OG Cards</strong></td><td>Rasterized Export</td><td>Transparent PNG (@2x)</td><td>Use PNG only where platforms disallow inline or linked SVG.</td></tr>
+          <tr><td><strong>Offset Print &amp; Spec Sheets</strong></td><td>Print-Safe Lockup</td><td>SVG / PDF (<code>logo-lockup-print-coated.svg</code>)</td><td>&lt; 285% TAC across channels; 100% K overprint on wordmark text.</td></tr>
+          <tr><td><strong>Packaging &amp; Ink Stencils</strong></td><td>Single-Plate Stencil</td><td>Vector EPS / SVG (<code>icon-square-1color-ink.svg</code>)</td><td>Single 100% K knockout plate for flexo cartons and stamps.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Page 3: Color System + Symbol Production Side-by-Side -->
+    <section>
+      <div class="eyebrow">Color System</div>
+      <h2>Verified Digital Palette</h2>
+      <div class="grid-5">
+        <div class="swatch" data-hex="{{PRIMARY_LIGHT_HEX}}"><div class="swatch-fill" style="background:var(--brand-primary);"><span class="pill">{{PRIMARY_RATIO}}</span></div><div style="padding:0.65rem 0.8rem;"><strong>Primary</strong><div class="num" style="font-size:0.74rem; color:var(--ink-muted);">{{PRIMARY_LIGHT_HEX}}</div></div></div>
+        <div class="swatch" data-hex="{{ACCENT_LIGHT_HEX}}"><div class="swatch-fill" style="background:var(--brand-accent);"><span class="pill">{{ACCENT_RATIO}}</span></div><div style="padding:0.65rem 0.8rem;"><strong>Accent</strong><div class="num" style="font-size:0.74rem; color:var(--ink-muted);">{{ACCENT_LIGHT_HEX}}</div></div></div>
+        <div class="swatch" data-hex="{{CANVAS_LIGHT_HEX}}"><div class="swatch-fill" style="background:var(--surface-canvas);"><span class="pill">60% Canvas</span></div><div style="padding:0.65rem 0.8rem;"><strong>Canvas</strong><div class="num" style="font-size:0.74rem; color:var(--ink-muted);">{{CANVAS_LIGHT_HEX}}</div></div></div>
+        <div class="swatch" data-hex="{{INK_LIGHT_HEX}}"><div class="swatch-fill" style="background:var(--ink-primary);"><span class="pill">{{INK_RATIO}}</span></div><div style="padding:0.65rem 0.8rem;"><strong>Primary Ink</strong><div class="num" style="font-size:0.74rem; color:var(--ink-muted);">{{INK_LIGHT_HEX}}</div></div></div>
+        <div class="swatch" data-hex="{{MUTED_LIGHT_HEX}}"><div class="swatch-fill" style="background:var(--ink-muted);"><span class="pill">{{MUTED_RATIO}}</span></div><div style="padding:0.65rem 0.8rem;"><strong>Muted Ink</strong><div class="num" style="font-size:0.74rem; color:var(--ink-muted);">{{MUTED_LIGHT_HEX}}</div></div></div>
+      </div>
+    </section>
+
+    <section style="margin-top:1.4rem;">
+      <div class="eyebrow">Symbol Production</div>
+      <h2>Screen, Coated Litho, Uncoated &amp; Single-Ink Marks</h2>
+      <div class="grid-4">
+        <div class="card"><div class="tech-title">Screen Square</div><div class="stage" style="height:82px; background:#FAF9F6;"><img src="assets/icon-square-light.svg" alt="" width="48" height="48" /></div><p class="num" style="font-size:0.73rem; color:var(--ink-muted);">sRGB Digital Master</p></div>
+        <div class="card"><div class="tech-title">Coated Litho</div><div class="stage" style="height:82px; background:#FAF9F6;"><img src="assets/icon-square-print-coated.svg" alt="" width="48" height="48" /></div><p class="num" style="font-size:0.73rem; color:var(--ink-muted);">CMYK Coated (&lt; 285% TAC)</p></div>
+        <div class="card"><div class="tech-title">Uncoated Stock</div><div class="stage" style="height:82px; background:#F2ECE0;"><img src="assets/icon-square-print-uncoated.svg" alt="" width="48" height="48" /></div><p class="num" style="font-size:0.73rem; color:var(--ink-muted);">Dot-gain compensated</p></div>
+        <div class="card"><div class="tech-title">Single-Color Stencil</div><div class="stage" style="height:82px; background:#E6DCCB;"><img src="assets/icon-square-1color-ink.svg" alt="" width="48" height="48" /></div><p class="num" style="font-size:0.73rem; color:var(--ink-muted);">100% K Knockout (#181818)</p></div>
+      </div>
+    </section>
+
+    <!-- Page 4: Print Color Separations Table -->
+    <section class="page-start">
+      <div class="eyebrow">Print Color Separations</div>
+      <h2>Screen, Coated &amp; Uncoated Substrate Comparison</h2>
+      <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:0.9rem;">Press-calibrated CMYK builds capped under 285% TAC. Pantone spot references are visual equivalents—verify physical drawdowns against a Pantone Formula Guide before production.</p>
+      <table class="print-table">
+        <thead>
+          <tr><th>Token Role</th><th>Screen sRGB</th><th>CMYK Coated (Sim &amp; Mix)</th><th>CMYK Uncoated (Sim &amp; Mix)</th><th>Pantone Ref</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary</strong></td><td><div class="chip-row"><span class="chip" style="background:var(--brand-primary);"></span><span>{{PRIMARY_LIGHT_HEX}}</span></div></td><td>{{PRIMARY_CMYK_C}}</td><td>{{PRIMARY_CMYK_U}}</td><td>{{PRIMARY_PMS}}</td></tr>
+          <tr><td><strong>Accent</strong></td><td><div class="chip-row"><span class="chip" style="background:var(--brand-accent);"></span><span>{{ACCENT_LIGHT_HEX}}</span></div></td><td>{{ACCENT_CMYK_C}}</td><td>{{ACCENT_CMYK_U}}</td><td>{{ACCENT_PMS}}</td></tr>
+          <tr><td><strong>Display Black (&ge; 18pt)</strong></td><td><div class="chip-row"><span class="chip" style="background:var(--ink-primary);"></span><span>{{INK_LIGHT_HEX}}</span></div></td><td>#182018 · 45-25-45-92 (207%)</td><td>#2A3228 · 35-20-35-90 (180%)</td><td>4C Rich Black</td></tr>
+          <tr><td><strong>Body &amp; Wordmark (&lt; 18pt)</strong></td><td><div class="chip-row"><span class="chip" style="background:var(--ink-primary);"></span><span>{{INK_LIGHT_HEX}}</span></div></td><td>#181818 · 0-0-0-100 (100% K)</td><td>#2A2928 · 0-0-0-100 (100% K)</td><td>100% K Overprint</td></tr>
+          <tr><td><strong>Substrate Base</strong></td><td><div class="chip-row"><span class="chip" style="background:var(--surface-canvas);"></span><span>{{CANVAS_LIGHT_HEX}}</span></div></td><td>0-0-0-0 (Unprinted Stock)</td><td>0-0-0-0 (Cotton / Kraft)</td><td>0% Ink</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Page 5: Dedicated Static Dark Theme Preview Frame (For Static PDF Viewing) -->
+    <section class="page-start">
+      <div class="eyebrow">Dark Theme System</div>
+      <h2>Night Interface Palette &amp; Inverted Component Preview</h2>
+      <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:0.9rem;">Static PDF reference frame showing how the interactive dark theme renders on screen.</p>
+      <div style="background:#0D1014; border:1px solid #28303D; border-radius:10px; padding:1.25rem; color:#F3F5F8;">
+        <div style="background:#151A21; border:1px solid #28303D; border-radius:8px; padding:0.75rem 1.05rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <strong style="font-family:var(--font-display);">{{BRAND_NAME}}</strong>
+          <span style="padding:0.4rem 0.9rem; border-radius:4px; background:#5CA4EA; color:#09131F; font-size:0.76rem; font-weight:700;">{{PRIMARY_CTA}}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div style="background:#151A21; border:1px solid #28303D; border-radius:8px; padding:1rem;">
+            <div style="font-family:var(--font-display); font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#73B4F2; margin-bottom:0.6rem;">Dark Mode Token Hierarchy</div>
+            <p class="num" style="font-size:0.78rem; color:#9BA3B0;">Canvas {{CANVAS_DARK_HEX}} · Elevated {{ELEVATED_DARK_HEX}} · Ink {{INK_DARK_HEX}} · Primary CTA {{PRIMARY_DARK_HEX}}</p>
+          </div>
+          <div style="background:#151A21; border:1px solid #28303D; border-radius:8px; padding:1rem;">
+            <div style="font-family:var(--font-display); font-weight:700; margin-bottom:0.35rem;">{{DARK_PREVIEW_CARD_TITLE}}</div>
+            <p style="font-size:0.78rem; color:#9BA3B0;">{{DARK_PREVIEW_CARD_BODY}}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -293,9 +260,12 @@
   <div class="toast" id="copyToast">Copied HEX</div>
   <script>
     const root = document.documentElement;
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    }
     const toast = document.getElementById('copyToast');
     document.querySelectorAll('.swatch').forEach(el => {
       el.addEventListener('click', () => {

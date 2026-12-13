@@ -11,9 +11,9 @@ description: >-
   availability, rebrand a product, build a brand kit, or orchestrate
   brand-strategy, brand-naming, brand-voice, and brand-identity.
 user-invocable: true
-argument-hint: "[create | research | rebrand | audit | strategy | name | voice | identity] [target]"
+argument-hint: "[create | research | rebrand | audit | strategy | name | voice | identity | compare | pivot] [target]"
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
   category: brand
 ---
 
@@ -37,7 +37,9 @@ Run the full 0-to-1 sequence end-to-end, or route directly to a specialized modu
 | `/brand-creation strategy` | Category design, Onlyness statement, archetype, strategic narrative | `brand-strategy` | `brand/brand-ssot.md` (Sections 1–6, 9) |
 | `/brand-creation name` | Multi-angle naming studio, radio test, trademark/common-law & domain checks | `brand-naming` | Scored shortlist + clearance matrix & tagline |
 | `/brand-creation voice` | Voice sliders, channel tone matrix, We Say / Never Say lexicon | `brand-voice` | `brand/brand-ssot.md` (Sections 7–8) + `brand/messaging-matrix.md` |
-| `/brand-creation identity` | 2–3 visual direction cards $\to$ tokens, SVGs, HTML board, guidelines | `brand-identity` | `brand/BRAND-GUIDELINES.md`, `design-tokens.json`, `brand-board.html` |
+| `/brand-creation identity [step]` | Full visual kit, or pass a step verb directly (`explore`, `palette`, `marks`, `print`, `spec`, `dark`, `export`, `wire`) | `brand-identity` | `BRAND-GUIDELINES.md`, `design-tokens.json`, `brand-board.html`, `BRAND-IDENTITY.pdf` |
+| `/brand-creation compare [angles]` | Explore multiple naming or visual concepts in isolated `concepts/<slug>/` folders with a side-by-side comparison board | `brand-naming` + `brand-identity` | `concepts/<slug>/` + comparison HTML/PDF |
+| `/brand-creation pivot [new-scope]` | Widen or shift geographic/category scope and purge stale assumptions across every brand file in one pass | `brand-strategy` $\to$ all artifacts | Re-aligned `brand-ssot.md`, copy & identity files |
 | `/brand-creation audit` | Validate existing brand consistency, WCAG tokens, and copy voice | Scripts + `brand-voice` | Scored gap report & remediation plan |
 
 ---
@@ -84,6 +86,10 @@ Extract from the codebase—or interview the user succinctly (one turn, never a 
 5. **Aesthetic & Cultural Taste:** Name 1–2 brands (inside or outside your industry) you admire and 1 aesthetic cliché in your industry you despise.
 
 > **Checkpoint Gate:** Do not invent fake metrics, SOC2 certifications, or customer logos. Mark unverified placeholders explicitly as `[TODO: Verify metric]` in `brand/brand-ssot.md`.
+>
+> **Multi-Concept Isolation & Scope-Pivot Rules:**
+> - When exploring multiple naming or aesthetic concepts in parallel before locking a winner, isolate each concept in its own subfolder (`concepts/<slug>/`) alongside a side-by-side comparison HTML/PDF board rather than overwriting `brand/`.
+> - If the user widens or pivots scope mid-session (e.g., from single-country origin to international multi-origin), immediately scrub stale geography/niche references across every SSOT, naming, copy, and visual file in one pass.
 
 ### Stage 2: Strategy & Positioning (`skills/brand-strategy/SKILL.md`)
 - Lock in the **Category Strategy** (win existing category vs. carve sub-category vs. reframe new game).
@@ -105,23 +111,24 @@ Extract from the codebase—or interview the user succinctly (one turn, never a 
 - Validate generated copy with `python scripts/copy_voice_linter.py brand/ --ssot brand/brand-ssot.md`.
 
 ### Stage 5: Visual Identity & Token Kit (`skills/brand-identity/SKILL.md`)
-- **Pause Point (Option Cards):** Present **2–3 distinct Visual Direction Cards** before generating final files.
+- **Pause Point (Option Cards or Palette/SVG Calibration):** Present **2–3 distinct Visual Direction Cards** (or calibrated `Fix A`/`Fix B` variants if the user supplies raw palettes or a layered `mark.svg`) before generating final files.
 - Once the user picks a direction:
   1. Generate `brand/design-tokens.json` (from `templates/design-tokens.json.template`).
   2. Run `python scripts/brand_tokens_wcag.py brand/design-tokens.json --export-dir brand/tokens --strict` to verify WCAG 2.2 AA/AAA contrast ratios and compile `tokens.css`, `tailwind.tokens.css`, and `tailwind.tokens.js`.
-  3. Generate clean geometric SVG marks (`brand/assets/logo-lockup.svg`, `brand/assets/mark.svg`).
-  4. Write `brand/BRAND-GUIDELINES.md` and interactive `brand/brand-board.html` (from `templates/`).
-  5. If in a codebase, offer/apply token wiring into CSS/Tailwind; if `image-generator` is available, offer art-directed moodboard or hero asset rendering.
+  3. Generate clean vector marks (`logo-lockup.svg`, isolated `1:1` compact square icons dropping wordmark text, plus Print-Safe Coated/Uncoated/1-Color Flexo SVGs when print/packaging applies).
+  4. Write `brand/BRAND-GUIDELINES.md`, `brand/brand-board.html`, landscape `brand/BRAND-IDENTITY.pdf` (including a dedicated Technical Specification page, side-by-side Print CMYK comparison, and a dedicated static Dark Theme preview frame), and offline `brand-board.mhtml` when requested.
+  5. Visually inspect every rendered page of `BRAND-IDENTITY.pdf` via `read_file` to verify clean print headers (no interactive buttons/badges), zero empty half-pages, and zero clipped rows.
+  6. If in a codebase, offer/apply token wiring into CSS/Tailwind; offer `image-generator` moodboards strictly as an opt-in supplement.
 
 ---
 
 ## Final Handover Checklist
 
 Before completing a `brand-creation` run, verify every item exists and passes validation:
-- [ ] `brand/brand-ssot.md` populated with zero hallucinated claims (and synced to `seo/kb/brand-ssot.md` if `seo/kb/` exists).
-- [ ] Selected brand name screened for Nice-class trademark & common-law commercial conflicts across target jurisdictions.
+- [ ] `brand/brand-ssot.md` populated with zero hallucinated claims or stale pre-pivot scope references (and synced to `seo/kb/brand-ssot.md` if `seo/kb/` exists).
+- [ ] Selected brand name screened for global parsability, Nice-class trademark & common-law commercial conflicts across target jurisdictions.
 - [ ] `brand/messaging-matrix.md` maps buyer personas across awareness stages.
 - [ ] `brand/design-tokens.json` passes `brand_tokens_wcag.py --strict` with 0 WCAG failures.
-- [ ] `brand/BRAND-GUIDELINES.md` and `brand/brand-board.html` reflect the exact tokens, fonts, SVGs, and voice rules.
+- [ ] `brand/BRAND-GUIDELINES.md`, `brand/brand-board.html`, and `BRAND-IDENTITY.pdf` include isolated `1:1` square icons, dedicated Technical Specification page, Print-Safe CMYK/Uncoated comparisons (where applicable), and a static Dark Theme frame—visually verified via `read_file`.
 - [ ] `copy_voice_linter.py` reports 0 AI-slop or banned-lexicon violations across `brand/`.
 - [ ] Recommend next GTM actions (`/marketing` for `copywriting`, `launch-gtm`, or [lordekim/SEO](https://github.com/lordekim/SEO) for `/seo schema` and `/seo geo` `llms.txt`).

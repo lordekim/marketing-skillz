@@ -10,7 +10,7 @@ description: >-
 user-invocable: true
 argument-hint: "[brand-or-repo-path]"
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: brand
 ---
 
@@ -40,6 +40,8 @@ Set each slider deliberately based on the 70/30 Archetype and ICP from `brand-st
 
 ### Step 3: Channel Tone Modulation Matrix
 Voice stays constant; **tone adapts to the user's emotional state**. Document exact rules across 5 surfaces:
+
+> **Localized Tone Calibration (Zero Tone Bleed):** When a user requests a specific tonal flourish (e.g., dry wit, cheeky aside, or sharp opinion) for *one* specific callout or element, confine it strictly to that single element while keeping surrounding technical specifications, headings, and documentation neutral and precise. Never let a one-off stylistic cue leak across the entire document.
 
 | Surface | User's Emotional State | Tone Shift | Syntactic Rule |
 | :--- | :--- | :--- | :--- |
