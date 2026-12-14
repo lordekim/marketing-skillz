@@ -38,7 +38,7 @@ Run the full 0-to-1 sequence end-to-end, or route directly to a specialized modu
 | `/brand-creation name` | Multi-angle naming studio, radio test, trademark/common-law & domain checks | `brand-naming` | Scored shortlist + clearance matrix & tagline |
 | `/brand-creation voice` | Voice sliders, channel tone matrix, We Say / Never Say lexicon | `brand-voice` | `brand/brand-ssot.md` (Sections 7–8) + `brand/messaging-matrix.md` |
 | `/brand-creation identity [step]` | Full visual kit, or pass a step verb directly (`explore`, `palette`, `marks`, `print`, `spec`, `dark`, `export`, `wire`) | `brand-identity` | `BRAND-GUIDELINES.md`, `design-tokens.json`, `brand-board.html`, `BRAND-IDENTITY.pdf` |
-| `/brand-creation compare [angles]` | Explore multiple naming or visual concepts in isolated `concepts/<slug>/` folders with a side-by-side comparison board | `brand-naming` + `brand-identity` | `concepts/<slug>/` + comparison HTML/PDF |
+| `/brand-creation compare [angles]` | Explore distinct brand ideas in separate `concepts/<idea-slug>/` parent folders, nesting any variations of an idea inside `concepts/<idea-slug>/variations/<variation-slug>/` | `brand-naming` + `brand-identity` | `concepts/<idea-slug>/` + `comparisons/` HTML/PNG/PDF |
 | `/brand-creation pivot [new-scope]` | Widen or shift geographic/category scope and purge stale assumptions across every brand file in one pass | `brand-strategy` $\to$ all artifacts | Re-aligned `brand-ssot.md`, copy & identity files |
 | `/brand-creation audit` | Validate existing brand consistency, WCAG tokens, and copy voice | Scripts + `brand-voice` | Scored gap report & remediation plan |
 
@@ -87,8 +87,9 @@ Extract from the codebase—or interview the user succinctly (one turn, never a 
 
 > **Checkpoint Gate:** Do not invent fake metrics, SOC2 certifications, or customer logos. Mark unverified placeholders explicitly as `[TODO: Verify metric]` in `brand/brand-ssot.md`.
 >
-> **Multi-Concept Isolation & Scope-Pivot Rules:**
-> - When exploring multiple naming or aesthetic concepts in parallel before locking a winner, isolate each concept in its own subfolder (`concepts/<slug>/`) alongside a side-by-side comparison HTML/PDF board rather than overwriting `brand/`.
+> **Multi-Concept & Per-Idea Variation Isolation Rules:**
+> - Give each **distinct brand idea / candidate name** its own dedicated parent folder (`concepts/<idea-slug>/`) rather than overwriting `brand/`.
+> - Whenever exploring multiple visual angles, mark variations, or palette options of **the same idea**, nest every variation inside `concepts/<idea-slug>/variations/<variation-slug>/` and place its comparison HTML/PNG/PDF boards inside `concepts/<idea-slug>/comparisons/`—**never** dump flat `concepts/<idea>-<variation>/` folders or loose comparison files at the root of `concepts/`. Scaffold via `python scripts/concepts_organizer.py --init <idea-slug> --variations <v1,v2,...>` and verify via `python scripts/concepts_organizer.py concepts --strict`.
 > - If the user widens or pivots scope mid-session (e.g., from single-country origin to international multi-origin), immediately scrub stale geography/niche references across every SSOT, naming, copy, and visual file in one pass.
 
 ### Stage 2: Strategy & Positioning (`skills/brand-strategy/SKILL.md`)

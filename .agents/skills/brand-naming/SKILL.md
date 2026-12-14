@@ -25,7 +25,7 @@ Great brand names compress positioning into a single high-recall word that passe
 This skill operates via 4 economical step commands (or runs end-to-end by default):
 - `/brand-naming generate [brief]` — Brainstorm 12–15 globally parsable candidates across 5 territories and automatically run `naming_checker.py` + preliminary Nice-class & common-law screens in one pass.
 - `/brand-naming research [name(s)]` — Deep trademark clearance across regional registries (USPTO, EUIPO, TÜRKPATENT, WIPO, UK IPO, TMview), Nice Classes 1–45, phonetic wildcards, corporate entities, and common-law usage.
-- `/brand-naming compare [territories]` — Spin up parallel naming/etymology territories in isolated `concepts/<slug>/` folders with a side-by-side comparison board.
+- `/brand-naming compare [territories]` — Spin up parallel naming/etymology ideas in dedicated `concepts/<idea-slug>/` parent folders (nesting any variations of an idea under `concepts/<idea-slug>/variations/<variation-slug>/`) with a side-by-side comparison board.
 - `/brand-naming taglines [name]` — Pair a locked name with 3 sharp tagline architectures (Category Redefinition, Imperative Mechanism, Quantified Contrast).
 
 ---
@@ -36,7 +36,7 @@ Never pad a shortlist with lazy startup tropes unless explicitly requested:
 - **Ban dropped-vowel desperation:** `Flckr`-style `Vndrr`, `Kstlr`, `Qckly` (fails spoken word-of-mouth every time).
 - **Ban generic `-ify` / `-ly` / `-Hub` / `-Stack` / `-AI` suffixes** glued onto bland nouns (`Workflowify`, `SyncHubAI`).
 - **Ban generic or merely descriptive dictionary words inside the exact same Nice trademark class:** Naming a cloud database *"Database"* or a coffee trader *"GreenBeanCo"* is shallow and legally unprotectable on principal registers.
-- **Global Parsability Gate:** For international brands, every candidate must be effortlessly readable and pronounceable across regions—avoid dense consonant clusters, ambiguous silent letters, or visual double-letter collisions (and when exploring multiple cultural/etymological territories, organize concepts into isolated comparison folders `concepts/<slug>/`).
+- **Global Parsability & Per-Idea Folder Gate:** For international brands, every candidate must be effortlessly readable and pronounceable across regions—avoid dense consonant clusters, ambiguous silent letters, or visual double-letter collisions. When exploring multiple ideas/territories, give each distinct idea its own parent folder `concepts/<idea-slug>/` and keep any variations of that idea inside `concepts/<idea-slug>/variations/<variation-slug>/` (never flat `concepts/<idea>-<variation>/` pile-ups).
 - **Zero-Lazy-Pass Research Mandate:** Never present an unverified shortlist and ask *"should I check domains and trademarks too?"* Always run `scripts/naming_checker.py` + Nice class mapping + official registry queries + common-law/domain sweeps automatically in the same pass before presenting finalists.
 
 ---

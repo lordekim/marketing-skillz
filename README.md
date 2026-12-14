@@ -81,6 +81,7 @@ git clone https://github.com/lordekim/SEO.git
 │   └── competitor-battlecard.md.template  # Sales & Comparison Page Battlecard
 └── scripts/                               # Dependency-Free Python 3.10+ Automation Toolkit
     ├── brand_tokens_wcag.py               # WCAG 2.2 Contrast Auditor + CSS/Tailwind Compiler
+    ├── concepts_organizer.py              # Per-Idea Concept Folder Scaffolder, Linter & Organizer
     ├── naming_checker.py                  # Radio-Test Linguistic Scorer + DNS/GitHub/npm/PyPI Check
     ├── copy_voice_linter.py               # 25-Point Anti-AI Slop & Brand-Lexicon Linter
     └── cro_auditor.py                     # Automated H1, CTA, Form Friction & Proof CRO Scanner
@@ -94,7 +95,7 @@ git clone https://github.com/lordekim/SEO.git
 
 | Skill | Purpose | Key Frameworks & Outputs |
 | :--- | :--- | :--- |
-| **`brand-creation`** | Master 0-to-1 Brand Genesis pipeline & orchestrator | Runs `create`, `research`, `rebrand`, `compare` (`concepts/<slug>/`), `pivot`, and `audit` $\to$ `brand/` kit |
+| **`brand-creation`** | Master 0-to-1 Brand Genesis pipeline & orchestrator | Runs `create`, `research`, `rebrand`, `compare` (`concepts/<idea>/variations/<variant>/`), `pivot`, and `audit` $\to$ `brand/` kit |
 | **`brand-strategy`** | Category framing, differentiation & strategic narrative | Marty Neumeier Onlyness Test, 70/30 Jungian Archetypes, Andy Raskin 5-Move Arc |
 | **`brand-naming`** | Naming, taglines, trademark & common-law research | `generate`, `research`, `compare`, `taglines`: Radio Test (`0–100`), Nice Classes 1–45, USPTO/EUIPO/TÜRKPATENT/WIPO/UKIPO/TMview |
 | **`brand-voice`** | Verbal identity, style rules & persona messaging | 4-axis voice sliders, channel tone matrix, `We Say / Never Say` lexicon, localized tone discipline |
@@ -150,7 +151,7 @@ cp -r marketing-skillz/skills/* ~/.claude/skills/
 
 ## Bundled Python Automation Toolkit (`scripts/`)
 
-All four CLI tools use **100% Python 3.10+ standard library** (zero `pip install` required):
+All five CLI tools use **100% Python 3.10+ standard library** (zero `pip install` required):
 
 ### 1. WCAG 2.2 Contrast Verifier & CSS/Tailwind Token Compiler (`brand_tokens_wcag.py`)
 Verifies relative luminance contrast ratios across light/dark pairs, flags deuteranopia red-green confusion risks, and compiles W3C `design-tokens.json` into `tokens.css`, Tailwind v4 `tailwind.tokens.css`, and Tailwind v3 `tailwind.tokens.js`:
@@ -176,6 +177,17 @@ Audits local components/HTML or live `https://` URLs for hero H1 clarity, CTA ac
 python scripts/cro_auditor.py https://yourdomain.com
 # Or audit a local page component:
 python scripts/cro_auditor.py app/page.tsx
+```
+
+### 5. Per-Idea Concept Folder Scaffolder & Organizer (`concepts_organizer.py`)
+Prevents multiple variations of the same brand idea from piling up flat inside `concepts/`. Scaffolds `concepts/<idea-slug>/variations/<variation-slug>/` + `concepts/<idea-slug>/comparisons/`, audits for flat `<idea>-<variation>` violations (`--strict`), and auto-migrates cluttered `concepts/` folders while rewriting relative doc links (`--fix`):
+```bash
+# Scaffold an idea folder with multiple variations:
+python scripts/concepts_organizer.py --init coracore --variations arch,cobalt,prism
+
+# Audit or auto-organize an existing concepts/ directory:
+python scripts/concepts_organizer.py concepts --strict
+python scripts/concepts_organizer.py concepts --fix
 ```
 
 ---

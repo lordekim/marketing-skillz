@@ -67,13 +67,14 @@ flowchart TB
    - Candidate names must be scored with `python scripts/naming_checker.py <names...>`.
    - Public copy, emails, launch posts, and positioning docs must pass `python scripts/copy_voice_linter.py <target> --ssot brand/brand-ssot.md --strict` (`100/100` Copy Clarity Score).
    - Landing and pricing pages must be triaged with `python scripts/cro_auditor.py <target>` (`FATAL -> REVENUE -> COMPOUNDING -> FLUFF`).
+   - Multi-concept explorations must pass `python scripts/concepts_organizer.py concepts --strict` (`0` flat `<idea>-<variation>` pile-ups at the root of `concepts/`).
 4. **Seamless `lordekim/SEO` Interoperability:** Keep Sections 1–4 of `brand/brand-ssot.md` backward-compatible with `seo/kb/brand-ssot.md`, and delegate all technical SEO, Schema.org JSON-LD, `llms.txt` / GEO, programmatic SEO, and `[Brand] vs [Competitor]` search pages to [lordekim/SEO](https://github.com/lordekim/SEO).
 
 ---
 
-## 4. Target Project Artifact Layout (`brand/`)
+## 4. Target Project Artifact Layout (`brand/` & `concepts/`)
 
-When executed inside a user's project workspace, the skills maintain a clean, human-readable `brand/` directory:
+When executed inside a user's project workspace, locked brand deliverables live in `brand/`, while pre-lock explorations isolate **each distinct brand idea in its own `concepts/<idea-slug>/` folder** (with all variations and comparison boards of that idea nested inside it):
 
 ```text
 brand/
@@ -81,13 +82,22 @@ brand/
 ├── messaging-matrix.md            # Persona x Awareness-Stage hooks, proof receipts & CTAs
 ├── battlecard-<competitor>.md     # Honest win/loss conditions, mechanism table & landmine questions
 ├── BRAND-GUIDELINES.md            # Complete visual & verbal brand manual
+├── BRAND-IDENTITY.pdf             # Landscape print-ready brand book (visually page-audited)
 ├── design-tokens.json             # W3C-format source tokens + WCAG pair assertions
 ├── brand-board.html               # Self-contained interactive Light/Dark HTML showcase
 ├── assets/
-│   ├── mark.svg                   # 16px-legible geometric app mark / favicon
-│   └── logo-lockup.svg            # Primary horizontal wordmark lockup
+│   ├── logo-lockup.svg            # Primary horizontal wordmark lockup
+│   └── icon-square-*.svg          # Isolated 1:1 compact square marks (light, dark, transparent, print)
 └── tokens/
     ├── tokens.css                 # Compiled :root & [data-theme="dark"] CSS variables
     ├── tailwind.tokens.css        # Tailwind CSS v4 @theme block
     └── tailwind.tokens.js         # Tailwind CSS v3 theme.extend export
+
+concepts/
+├── <idea-slug>/                   # One dedicated parent folder per distinct brand idea / candidate name
+│   ├── variations/
+│   │   ├── <variation-a>/         # Mark angles, colorways, or typography variations of THIS idea
+│   │   └── <variation-b>/
+│   └── comparisons/               # Comparison HTML, 2x PNG proof sheets & PDFs for THIS idea
+└── <second-idea-slug>/            # Separate parent folder for another distinct brand idea
 ```

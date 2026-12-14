@@ -33,7 +33,7 @@ Run `/brand-identity [target]` for the full end-to-end pipeline, or invoke any s
 | Command | Scope | Primary Output |
 | :--- | :--- | :--- |
 | `/brand-identity [target]` | Full 2-phase pipeline *(default: Pause on options $\to$ build & visually audit full kit)* | Complete `brand/` identity kit + `BRAND-IDENTITY.pdf` |
-| `/brand-identity explore` | Present 2–3 visual direction cards (or split parallel directions into `concepts/<slug>/`) | Side-by-side option cards / comparison HTML or PDF |
+| `/brand-identity explore` | Present 2–3 visual direction cards (isolating distinct ideas in `concepts/<idea-slug>/` and variations of an idea in `concepts/<idea-slug>/variations/<variation-slug>/`) | Side-by-side comparison PNG (`concepts/<idea-slug>/comparisons/`) + option cards / HTML |
 | `/brand-identity palette [img\|hex]` | Repair user-supplied palettes (`Fix A`/`Fix B`), run WCAG 2.2 strict audit, compile multi-colorway SVG tests | `design-tokens.json`, `tokens/*`, palette comparison PDF |
 | `/brand-identity marks [svg]` | Craft or layer-color `logo-lockup.svg` + isolate `1:1` compact square marks (`<= 64px`, wordmark stripped) | `logo-lockup.svg`, `icon-square-{light,dark,transparent}.svg` |
 | `/brand-identity print` | Compute CMYK Coated (`< 285%` TAC), Uncoated/Kraft, `100% K` vs. Rich Black, Pantone refs & 1-color flexo SVGs | Print separation table + `*-print-*.svg`, `*-1color-ink.svg` |
@@ -52,6 +52,8 @@ Run `/brand-identity [target]` for the full end-to-end pipeline, or invoke any s
 4. **Respect User Palettes & Layered SVGs:** When given user swatches or screenshots, preserve hue intent while mathematically repairing contrast/saturation (`Fix A`/`Fix B`). When given a semantic layered `mark.svg` (`#bigC`, `#Bean_L`, `#a`, etc.), color each layer purposefully—never flatten to `currentColor` or hallucinate geometry not present in the actual SVG path commands (`L` straight line vs. `C` curve).
 5. **Clean Print/PDF Craft:** Strip or hide interactive web chrome (`Theme Mode`, `Open Portal`, `WCAG PASS` badges) in `@media print`, keep lifestyle/AI photography **opt-in**, eliminate half-empty pages or orphan table rows, and visually inspect **every rendered page** of `BRAND-IDENTITY.pdf` via `read_file`.
 6. **Localized Tone Precision:** Keep technical specs neutral and concrete. If the user asks for a brief witty remark on one specific detail, confine it strictly to that single detail with zero tone bleed elsewhere.
+7. **Multi-Option Comparison Image & Mark Iteration Loop:** Whenever asked for multiple directions, angles, or logo concepts, **always generate a high-resolution side-by-side comparison PNG image** (rendered at `2x` scale inside `concepts/<idea-slug>/comparisons/<batch>-comparison.png`, or `concepts/cross-idea-comparison.png` when comparing different brand names) displaying each option's enlarged mark, light/dark lockups, `48px`/`32px`/`16px` square icons, and 1-color stencil. Visually inspect the rendered PNG via `read_file` and run an iteration loop (`Draft -> Render PNG -> Visual Critique -> Refine -> Re-render`) before finalizing.
+8. **Strict Per-Idea Folder Isolation (No Flat `concepts/` Pile-Ups):** Every distinct brand idea/name gets **one dedicated parent folder** (`concepts/<idea-slug>/`). Every visual variation, mark angle, or palette exploration of that same idea **must nest inside** `concepts/<idea-slug>/variations/<variation-slug>/`, and its comparison HTML/PNG/PDF sheets must live inside `concepts/<idea-slug>/comparisons/`. **Never** create flat `concepts/<idea>-<variation>/` sibling folders or dump loose `concepts/<idea>-*.png/.html` files at the root of `concepts/`. Scaffold with `python scripts/concepts_organizer.py --init <idea-slug> --variations <v1,v2,...>` and verify with `python scripts/concepts_organizer.py concepts --strict`.
 
 ---
 
@@ -68,7 +70,7 @@ Read `brand/brand-ssot.md` (or inspect codebase UI). Present **2–3 distinct Vi
 | **Typography** | `Space Grotesk` + `Plus Jakarta Sans` (`tabular-nums`) | `Geist` + `Inter` + `Commit Mono` | `Fraunces` + `Instrument Sans` (`tabular-nums`) |
 | **Mark Concept** | Constructivist monogram (`24x24` grid) | Precision reticle / waveform | Custom outer emblem + split symbol |
 
-*(If comparing multiple full brand directions, isolate each in `concepts/<slug>/` with a side-by-side review sheet rather than overwriting `brand/`.)*
+*(Isolate distinct brand ideas in `concepts/<idea-slug>/` and nest all variations/angles of the same idea under `concepts/<idea-slug>/variations/<variation-slug>/` rather than overwriting `brand/` or piling up flat folders in `concepts/`. Always render the `2x` side-by-side comparison PNG inside `concepts/<idea-slug>/comparisons/` and inspect it via `read_file` to iterate on mark quality before delivery.)*
 
 ### 2. Palette, Tokens & WCAG Compiler (`/brand-identity palette`)
 - Copy `templates/design-tokens.json.template` to `brand/design-tokens.json` (or repair user-supplied palettes into calibrated `Fix A` / `Fix B` candidates tested directly on the user's SVG in a review PDF).
